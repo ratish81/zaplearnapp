@@ -31,3 +31,4 @@ GoogleService-Info.plist
 
 /config/firebase-config.ts
 test_build.gradle
+test-release.keystore
