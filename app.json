@@ -1,0 +1,127 @@
+{
+  "expo": {
+    "name": "ZapLearn",
+    "slug": "zapLearn",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/bootsplash/appicon.png",
+    "scheme": "zaplearn",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zaplearn.com",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "useAppleSignIn": true,
+      "associatedDomains": [
+        "applinks:learn.zaplearn.io",
+        "applinks:www.learn.zaplearn.io"
+      ],
+      "appleTeamId": "YM23B5X32U"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/bootsplash/logo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.unikinfoways.zapLearnDev",
+      "googleServicesFile": "google-services.json",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "https",
+              "host": "learn.zaplearn.io",
+              "pathPrefix": "/courses/details"
+            },
+            {
+              "scheme": "https",
+              "host": "www.learn.zaplearn.io",
+              "pathPrefix": "/courses/details"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_MEDIA_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "image": "./assets/images/bootsplash/logo.png",
+          "dark": {
+            "image": "./assets/images/bootsplash/logo.png",
+            "backgroundColor": "#000000"
+          },
+          "imageWidth": 200
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          },
+          "ios": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": true,
+          "supportsPictureInPicture": true
+        }
+      ],
+      ["@react-native-google-signin/google-signin"],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos.",
+          "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you share them with your friends."
+        }
+      ],
+      ["@react-native-firebase/app", "@react-native-firebase/auth"],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ],
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "88289ca6-ac51-44fe-be3f-5e3bbbeefb22"
+      }
+    }
+  }
+}
